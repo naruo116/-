@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ランダムワード組み合わせ（2リスト）</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; text-align: center; padding: 30px; background: #f5f5f5; }
+    h1 { color: #333; }
+    textarea { width: 80%; height: 80px; font-size: 1em; margin: 10px 0; }
+    #result { font-size: 2em; margin: 30px 0; color: #0077cc; min-height: 2em; }
+    button { padding: 10px 20px; font-size: 1.1em; border: none; border-radius: 8px; cursor: pointer; background: #0077cc; color: white; margin: 5px; }
+    button:hover { background: #005fa3; }
+    p { margin: 5px 0; }
+  </style>
+</head>
+<body>
+  <h1>ランダムワード組み合わせ（2リスト）</h1>
+
+  <p>リストAの単語を改行で入力 👇</p>
+  <textarea id="listA" placeholder="例：りんご\nバナナ\nケーキ"></textarea>
+
+  <p>リストBの単語を改行で入力 👇</p>
+  <textarea id="listB" placeholder="例：ネコ\n犬\nロボット"></textarea>
+
+  <br>
+  <button onclick="saveWords()">💾 保存</button>
+  <button onclick="generate()">🎲 組み合わせる！</button>
+  <button onclick="clearWords()">🗑 リストをクリア</button>
+
+  <div id="result">👉 組み合わせがここに出ます</div>
+
+  <script>
+    // ページ読み込み時に保存データを復元
+    window.onload = function() {
+      const savedA = localStorage.getItem("listA");
+      const savedB = localStorage.getItem("listB");
+      if (savedA) document.getElementById("listA").value = savedA;
+      if (savedB) document.getElementById("listB").value = savedB;
+    };
+
+    // 単語リストを保存
+    function saveWords() {
+      localStorage.setItem("listA", document.getElementById("listA").value.trim());
+      localStorage.setItem("listB", document.getElementById("listB").value.trim());
+      alert("✅ 単語リストを保存しました！");
+    }
+
+    // 組み合わせ生成
+    function generate() {
+      const listA = document.getElementById("listA").value.trim().split(/\s+/);
+      const listB = document.getElementById("listB").value.trim().split(/\s+/);
+
+      if (listA.length < 1 || listB.length < 1) {
+        document.getElementById("result").textContent = "⚠ 両方のリストに単語を入力してください";
+        return;
+      }
+
+      const wordA = listA[Math.floor(Math.random() * listA.length)];
+      const wordB = listB[Math.floor(Math.random() * listB.length)];
+
+      document.getElementById("result").textContent = wordA + " × " + wordB;
+    }
+
+    // 単語リストを削除
+    function clearWords() {
+      if (confirm("リストを消去しますか？")) {
+        localStorage.removeItem("listA");
+        localStorage.removeItem("listB");
+        document.getElementById("listA").value = "";
+        document.getElementById("listB").value = "";
+        document.getElementById("result").textContent = "👉 リストを消去しました";
+      }
+    }
+  </script>
+</body>
+</html>
